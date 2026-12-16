@@ -13,7 +13,7 @@ public class SaveImageSnippet
             {
                 Quality = 100,
                 EncryptionMode = EncryptionMode.Auto,
-                // to disable decryption while saving this specific file, use
+                // to disable encryption while saving this specific file, use
                 // EncryptionMode = EncryptionMode.Disabled,
             }
         );

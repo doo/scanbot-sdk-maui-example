@@ -77,7 +77,7 @@ public class ScannedDocumentDetailPage : ContentPage
     
     private void SetupBottomToolbar()
     {
-        // 1. Prominent primary buttons (Visible)
+        // All actions are added as secondary items, so they appear in the overflow ("...") menu.
         ToolbarItems.Add(new ToolbarItem
         {
             Text = "Crop", Order = ToolbarItemOrder.Secondary, Priority = 0
@@ -88,7 +88,6 @@ public class ScannedDocumentDetailPage : ContentPage
             Text = "Clean Up", Order = ToolbarItemOrder.Secondary, Priority = 1
         });
 
-        // 2. Secondary overflow buttons (Clubbed into the "..." menu)
         ToolbarItems.Add(new ToolbarItem
         {
             Text = "Apply Filter", Order = ToolbarItemOrder.Secondary, Priority = 2
@@ -104,7 +103,7 @@ public class ScannedDocumentDetailPage : ContentPage
             Text = "Delete", Order = ToolbarItemOrder.Secondary, Priority = 4
         });
 
-        // 3. Bind your existing click events securely
+        // Wire up the click handlers (indices match the order the items were added above).
         ToolbarItems[0].Clicked += OnCropButtonTapped;
         ToolbarItems[1].Clicked += OnCleanUpDocumentTapped;
         ToolbarItems[2].Clicked += OnFilterButtonTapped;
@@ -219,14 +218,11 @@ public class ScannedDocumentDetailPage : ContentPage
             PageUuid = _selectedPage.Uuid
         };
 
-        // If true, the cleanup tool will not allow erasing text. But it takes some time to process OCR on the image initially,
+        // If true, detected text is preserved and cannot be erased. Enabling it runs text detection first, which can take some time.
         configuration.Cleanup.EngineConfiguration.KeepText = false;
 
-        // The maximum number of undo/redo operations that can be performed. Make it less to save up memory
+        // The maximum number of undo/redo operations that can be performed. Make it less to save memory. If 0, undo/redo is unavailable.
         configuration.Cleanup.EngineConfiguration.MaxUndoRedoStackSize = 4;
-
-        // Downscales stroke area to this value in pixels (width x height) to speed up the cleanup process. The smaller the value the faster but quality will be lower too.
-        configuration.Cleanup.EngineConfiguration.MaxCleanupResolution = 1_200_000;
 
         // Customize the top bar.
         configuration.Cleanup.TopBarBackButton.Text = "Cancel";
@@ -246,7 +242,7 @@ public class ScannedDocumentDetailPage : ContentPage
         configuration.Cleanup.Toolbar.StrokeSizeSlider.MaxStrokeSize = 50;
         configuration.Cleanup.Toolbar.StrokeSizeSlider.Title.Text = "Brush size";
 
-        // Optional: show an introduction screen the first time the user opens cleanup.
+        // Show the introduction screen automatically when the cleanup screen opens (default: true).
         configuration.Cleanup.Introduction.ShowAutomatically = true;
 
         // Customize the alert dialogs shown for Reset and for cancelling with unsaved changes.

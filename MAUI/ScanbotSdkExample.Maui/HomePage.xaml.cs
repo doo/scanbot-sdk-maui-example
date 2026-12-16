@@ -1,6 +1,4 @@
 ﻿using ScanbotSDK.MAUI;
-using ScanbotSDK.MAUI.Barcode;
-using ScanbotSDK.MAUI.Core.Barcode;
 using ScanbotSDK.MAUI.Core.Document;
 using ScanbotSDK.MAUI.Core.DocumentScanner;
 using ScanbotSDK.MAUI.Core.ImageProcessing;
@@ -10,7 +8,6 @@ using ScanbotSdkExample.Maui.Models;
 using ScanbotSdkExample.Maui.Results;
 using ScanbotSdkExample.Maui.ReadyToUseUI;
 using ScanbotSdkExample.Maui.Utils;
-using PointF = System.Drawing.PointF;
 
 namespace ScanbotSdkExample.Maui;
 

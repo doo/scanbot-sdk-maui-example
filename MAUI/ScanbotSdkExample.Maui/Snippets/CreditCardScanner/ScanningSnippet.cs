@@ -55,7 +55,7 @@ public class ScanningSnippet
         };
 
         // Configure the action bar.
-        configuration.ActionBar.FlashButton.Visible = true;
+        configuration.ActionBar.TorchButton.Visible = true;
         configuration.ActionBar.ZoomButton.Visible = true;
         configuration.ActionBar.FlipCameraButton.Visible = false;
 

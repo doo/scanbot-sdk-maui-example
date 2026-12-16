@@ -9,15 +9,15 @@ public static class ScanningScreenSnippet
     private static async Task StartScannerAsync()
     {
         // Create the default configuration object.
-        var configuration = new DocumentScanningFlow(); ;
+        var configuration = new DocumentScanningFlow();
 
         // Set the limit for the number of pages you want to scan.
         configuration.OutputSettings.PagesScanLimit = 30;
 
-        // Pass the DOCUMENT_UUID here to resume an old session, or pass null; to start a new session or to resume a draft session.
+        // Pass the DOCUMENT_UUID here to resume an old session, or pass null to start a new session or to resume a draft session.
         configuration.DocumentUuid = null;
 
-        // Controls whether to resume an existing draft session or start a new one when DOCUMENT_UUID is null;.
+        // Controls whether to resume an existing draft session or start a new one when DOCUMENT_UUID is null.
         configuration.CleanScanningSession = true;
 
         // Retrieve the camera screen configuration.
@@ -48,7 +48,7 @@ public static class ScanningScreenSnippet
         cameraScreenConfig.UserGuidance.StatesTitles.TooSmall = "The document is too small";
         cameraScreenConfig.UserGuidance.StatesTitles.TooNoisy = "The document is too noisy";
         cameraScreenConfig.UserGuidance.StatesTitles.TooDark = "Need more light";
-        cameraScreenConfig.UserGuidance.StatesTitles.EnergySaveMode = "Energy save mode is active";
+        cameraScreenConfig.UserGuidance.StatesTitles.EnergySaveMode = "Energy save mode is active"; // iOS only
         cameraScreenConfig.UserGuidance.StatesTitles.ReadyToCapture = "Ready to capture";
         cameraScreenConfig.UserGuidance.StatesTitles.Capturing = "Capturing the document";
 

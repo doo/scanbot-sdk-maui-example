@@ -15,7 +15,7 @@ public static class SinglePageSnippet
         // Set the visibility of the view finder.
         configuration.Screens.Camera.ViewFinder.Visible = true;
 
-        // Create the instance of the style, either `SBSDKUI2FinderCorneredStyle` or `SBSDKUI2FinderStrokedStyle`.
+        // Create the instance of the style, either `FinderCorneredStyle` or `FinderStrokedStyle`.
         var style = new FinderCorneredStyle
         {
             StrokeColor = new ColorValue("#FFFFFFFF"),
@@ -35,7 +35,7 @@ public static class SinglePageSnippet
         // Set the page limit.
         configuration.OutputSettings.PagesScanLimit = 1;
 
-        // Enable the tutorial screen.
+        // Show the introduction screen automatically when the scanner starts.
         configuration.Screens.Camera.Introduction.ShowAutomatically = true;
 
         // Disable the acknowledgment screen.

@@ -28,11 +28,11 @@ public class IntroductionSnippet
             Uri = "PathToImage"
         };
         
-        // Or you can also use our default one side image.
-        configuration.IntroScreen.Image = new VinIntroCustomImage();
+        // Or you can also use our default image.
+        configuration.IntroScreen.Image = new VinIntroDefaultImage();
 
-        // Configure the color of the handler on top.
-        configuration.IntroScreen.HandlerColor = new ColorValue("#EFEFEF");
+        // Configure the color of the handle on top.
+        configuration.IntroScreen.HandleColor = new ColorValue("#EFEFEF");
 
         // Configure the color of the divider.
         configuration.IntroScreen.DividerColor = new ColorValue("#EFEFEF");

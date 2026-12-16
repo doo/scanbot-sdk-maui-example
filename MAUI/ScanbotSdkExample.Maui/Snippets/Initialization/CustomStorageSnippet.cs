@@ -16,10 +16,10 @@ public class CustomStorageSnippet
         //  If you need a secure storage for all images
         //  and export files (which is strongly recommended):
         //    - Use the default settings of the Scanbot SDK (don't overwrite
-        //      the "StorageBaseDirectory" config parameter above)
+        //      the "StorageBaseDirectory" config parameter below)
         //    - Set a suitable custom internal (!) StorageBaseDirectory.
 
-        //  For more detais about the Android file system see:
+        //  For more details about the Android file system see:
         //    - https://developer.android.com/guide/topics/data/data-storage
         //    - https://docs.microsoft.com/en-us/xamarin/android/platform/files/
 

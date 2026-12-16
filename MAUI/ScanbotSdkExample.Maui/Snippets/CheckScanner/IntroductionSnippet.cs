@@ -29,14 +29,11 @@ public class IntroductionSnippet
             Uri = "PathToImage"
         };
         
-        // Or you can also use our default one side image.
-        configuration.IntroScreen.Image = new CheckIntroCustomImage();
-        
-        // Or you can also use our default two sides image.
+        // Or you can also use our default image.
         configuration.IntroScreen.Image = new CheckIntroDefaultImage();
 
-        // Configure the color of the handler on top.
-        configuration.IntroScreen.HandlerColor = new ColorValue("#EFEFEF");
+        // Configure the color of the handle on top.
+        configuration.IntroScreen.HandleColor = new ColorValue("#EFEFEF");
 
         // Configure the color of the divider.
         configuration.IntroScreen.DividerColor = new ColorValue("#EFEFEF");
@@ -44,8 +41,8 @@ public class IntroductionSnippet
         // Configure the text.
         configuration.IntroScreen.Explanation.Color = new ColorValue("#000000");
         configuration.IntroScreen.Explanation.Text =
-            "To quickly and securely input your check details, please hold your device over the check, so that the camera aligns with the numbers on the front of the card.\n\n" +
-            "The scanner will guide you to the optimal scanning position. Once the scan is complete, your card details will automatically be extracted and processed.\n\n" +
+            "To quickly and securely input your check details, please hold your device over the check, so that the camera aligns with the numbers at the bottom of the check.\n\n" +
+            "The scanner will guide you to the optimal scanning position. Once the scan is complete, your check details will automatically be extracted and processed.\n\n" +
             "Press 'Start Scanning' to begin.";
 
         // Configure the done button.

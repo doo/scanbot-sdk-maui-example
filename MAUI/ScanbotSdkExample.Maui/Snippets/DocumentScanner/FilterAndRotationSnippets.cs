@@ -11,7 +11,7 @@ public static class FilterAndRotateOnDocumentPage
     // @Tag("Filter and rotate a document")
     private static async Task FilterAndRotateOnDocumentAsync(string documentUuid)
     {
-        // Retrieve the scanned document (replace Guid.Empty with a real value)
+        // Load the scanned document by its UUID.
         var result = ScanbotSDKMain.Document.LoadDocument(documentUuid: documentUuid);
         if (!result.IsSuccess)
         {
@@ -57,11 +57,11 @@ public static class FilterAndRotateOnDocumentPage
 
         if (!filterResult.IsSuccess)
         {
-            // access the returned exception with `result.Error`
+            // access the returned exception with `filterResult.Error`
             return null;
         }
         
-        return result.Value;
+        return filterResult.Value;
     }
     // @EndTag("Filter and rotate an image")
 }
