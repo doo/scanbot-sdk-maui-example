@@ -1,7 +1,7 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
     <!-- ===================== Common Project Configs/Architecture =====================  -->
     <PropertyGroup>
-        <TargetFrameworks>net10.0-android;net10.0-ios</TargetFrameworks>
+        <TargetFrameworks>net11.0-android;net11.0-ios</TargetFrameworks>
         <OutputType>Exe</OutputType>
         <UseMaui>true</UseMaui>
         <SingleProject>true</SingleProject>
@@ -16,27 +16,28 @@
         <ApplicationVersion>1.0</ApplicationVersion>
         <!-- Supported Platforms -->
         <SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'ios'">15.0</SupportedOSPlatformVersion>
-        <SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'android'">23</SupportedOSPlatformVersion>
+        <SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'android'">24</SupportedOSPlatformVersion>
         <NoWarn>CS0162;CS4014</NoWarn>
         <LangVersion>12.0</LangVersion>
         <PackageId>ScanbotSdkExample.Maui</PackageId>
         <MauiEnableXamlCBindingWithSourceCompilation>true</MauiEnableXamlCBindingWithSourceCompilation>
         <CreatePackage>false</CreatePackage>
+        <ValidateXcodeVersion>false</ValidateXcodeVersion>
     </PropertyGroup>
     
-    <PropertyGroup Condition="'$(Configuration)|$(TargetFramework)' == 'Release|net10.0-ios'">
-        <!-- Temporary workaround: IsAotCompatible is disabled due to a .NET 10 iOS framework/tooling issue.
-            Enabling it currently breaks the example app. -->
+    <PropertyGroup Condition="'$(Configuration)|$(TargetFramework)' == 'Release|net11.0-ios'">
+        <!-- Temporary workaround: IsAotCompatible is disabled due to an iOS framework/tooling issue
+            first seen with .NET 10, where enabling it breaks the example app. Re-verify on .NET 11. -->
         <!-- <IsAotCompatible>false</IsAotCompatible> -->
         <SuppressTrimAnalysisWarnings>false</SuppressTrimAnalysisWarnings>
     </PropertyGroup>
 
-    <PropertyGroup Condition="'$(Configuration)|$(TargetFramework)' == 'Release|net10.0-android'">
+    <PropertyGroup Condition="'$(Configuration)|$(TargetFramework)' == 'Release|net11.0-android'">
         <!-- Enable trim/AOT analyzers -->
         <IsAotCompatible>true</IsAotCompatible>
 
         <!-- Temporary workaround:
-         .NET 10 Android Release currently crashes during startup
+         Android Release builds crashed during startup on .NET 10 (re-verify on .NET 11)
          (UnsatisfiedLinkError: MauiApplication.n_onCreate)
          when trimming/AOT is enabled. Keep analyzers enabled while
          disabling runtime trimming/AOT until the issue is resolved. -->
@@ -118,8 +119,14 @@
     </ItemGroup>
 
     <ItemGroup>
-        <PackageReference Include="CommunityToolkit.Maui" Version="14.0.1" />
-        <PackageReference Include="Microsoft.Maui.Controls" Version="10.0.*" />
-       <PackageReference Include="ScanbotSDK.MAUI" Version="10.0.0" />
+        <PackageReference Include="CommunityToolkit.Maui" Version="17.0.0" />
+        <PackageReference Include="Microsoft.Maui.Controls" Version="11.0.10" />
+    </ItemGroup>
+
+    <!-- No published ScanbotSDK.MAUI package targets net11 yet, so reference the local SDK source
+         (expects the scanbot-sdk-maui repo checked out next to this one).
+         Switch back to the PackageReference once a net11-enabled package is released. -->
+    <ItemGroup>
+        <PackageReference Include="ScanbotSDK.MAUI" Version="11.0.0-alpha.1" />
     </ItemGroup>
 </Project>

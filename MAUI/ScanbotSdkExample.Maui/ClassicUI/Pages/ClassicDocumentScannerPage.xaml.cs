@@ -39,7 +39,7 @@ public partial class ClassicDocumentScannerPage : ContentPage
 
 		// ==> For Finder Configuration: Uncomment below code for 
 		// DocumentScannerView.FinderLineColor = Colors.Yellow;
-		// DocumentScannerView.FinderAspectRatio = AspectRatio.A4DocumentPortraitAspectRatio;
+		// DocumentScannerView.FinderAspectRatio = new ScanbotSDK.MAUI.Core.Geometry.AspectRatio(width: 21.0, height: 29.7); // A4 portrait
 		// DocumentScannerView.FinderOverlayColor = Colors.Black.WithAlpha(0.6f);
 		// DocumentScannerView.FinderLineWidth = 10;
 		// DocumentScannerView.FinderMinimumPadding = 10;

@@ -13,16 +13,16 @@ public class ActionBarSnippet
         // Retrieve the instance of the action bar from the configuration object.
         var actionBar = configuration.ActionBar;
 
-        // Show the flash button.
-        actionBar.FlashButton.Visible = true;
+        // Show the torch button.
+        actionBar.TorchButton.Visible = true;
 
-        // Configure the inactive state of the flash button.
-        actionBar.FlashButton.BackgroundColor = new ColorValue("#7A000000");
-        actionBar.FlashButton.ForegroundColor = new ColorValue("#FFFFFF");
+        // Configure the inactive state of the torch button.
+        actionBar.TorchButton.BackgroundColor = new ColorValue("#7A000000");
+        actionBar.TorchButton.ForegroundColor = new ColorValue("#FFFFFF");
 
-        // Configure the active state of the flash button.
-        actionBar.FlashButton.ActiveBackgroundColor = new ColorValue("#FFCE5C");
-        actionBar.FlashButton.ActiveForegroundColor = new ColorValue("#000000");
+        // Configure the active state of the torch button.
+        actionBar.TorchButton.ActiveBackgroundColor = new ColorValue("#FFCE5C");
+        actionBar.TorchButton.ActiveForegroundColor = new ColorValue("#000000");
 
         // Show the zoom button.
         actionBar.ZoomButton.Visible = true;

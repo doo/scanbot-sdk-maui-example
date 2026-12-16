@@ -31,7 +31,7 @@ public static class DataDetectorsFeature
 
         // Modify the action bar
         configuration.ActionBar.FlipCameraButton.Visible = false;
-        configuration.ActionBar.FlashButton.ActiveForegroundColor = Constants.Colors.ScanbotRed;
+        configuration.ActionBar.TorchButton.ActiveForegroundColor = Constants.Colors.ScanbotRed;
 
         // Configure the scanner
         configuration.ScannerConfiguration.IncompleteResultHandling = MrzIncompleteResultHandling.Accept;
@@ -63,7 +63,7 @@ public static class DataDetectorsFeature
 
         // Modify the action bar
         configuration.ActionBar.FlipCameraButton.Visible = false;
-        configuration.ActionBar.FlashButton.ActiveForegroundColor = Constants.Colors.ScanbotRed;
+        configuration.ActionBar.TorchButton.ActiveForegroundColor = Constants.Colors.ScanbotRed;
         
         var result = await ScanbotSDKMain.DocumentDataExtractor.StartExtractorScreenAsync(configuration);
         if (result.IsSuccess)
@@ -91,7 +91,7 @@ public static class DataDetectorsFeature
 
         // Modify the action bar
         configuration.ActionBar.FlipCameraButton.Visible = false;
-        configuration.ActionBar.FlashButton.ActiveForegroundColor = Constants.Colors.ScanbotRed;
+        configuration.ActionBar.TorchButton.ActiveForegroundColor = Constants.Colors.ScanbotRed;
         
         // Launch the scanner
         var result = await ScanbotSDKMain.Check.StartScannerAsync(configuration);
@@ -120,7 +120,7 @@ public static class DataDetectorsFeature
 
         // Modify the action bar
         configuration.ActionBar.FlipCameraButton.Visible = false;
-        configuration.ActionBar.FlashButton.ActiveForegroundColor = Constants.Colors.ScanbotRed;
+        configuration.ActionBar.TorchButton.ActiveForegroundColor = Constants.Colors.ScanbotRed;
 
         configuration.ScannerConfiguration.MinimumNumberOfRequiredFramesWithEqualScanningResult = 4;
         
@@ -149,7 +149,7 @@ public static class DataDetectorsFeature
 
         // Modify the action bar
         configuration.ActionBar.FlipCameraButton.Visible = false;
-        configuration.ActionBar.FlashButton.ActiveForegroundColor = Constants.Colors.ScanbotRed;
+        configuration.ActionBar.TorchButton.ActiveForegroundColor = Constants.Colors.ScanbotRed;
         
         // launch the scanner
         var result = await ScanbotSDKMain.Vin.StartScannerAsync(configuration);

@@ -20,11 +20,11 @@ public class CreateImageRefFromPathSnippet
                 CropRect = new Rectangle(0, 0, 200, 200),
                 // Convert image to grayscale
                 ColorConversion = ColorConversion.Gray,
-                // Use lazy loading mode, image would be loaded into memory only when first used
+                // Lazy loading with copy: the file is copied internally and loaded into memory only when first used
                 LoadMode = PathLoadMode.LazyWithCopy,
                 // handle encryption automatically based on global ImageRef/ScanbotSdk encryption settings
                 EncryptionMode = EncryptionMode.Auto,
-                // to disable decryption while reading for this specific file (in case its not encrypted with SDK encryption ON), use
+                // to disable decryption while reading for this specific file (in case it's not encrypted with SDK encryption ON), use
                 // EncryptionMode = EncryptionMode.Disabled,
             }
         );

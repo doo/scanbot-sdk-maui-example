@@ -10,7 +10,7 @@ public class GetImageInfoSnippet
 
         var width = imageInfo.Width;
         var height = imageInfo.Height;
-        // size on disk or in memory depending on load mode
+        // byte size of the image when it is fully loaded (non-hibernating) in memory
         var maxByteSize = imageInfo.MaxByteSize;
 
         return imageInfo;

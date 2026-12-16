@@ -12,13 +12,12 @@ public static class DocumentOperationSnippets
     {
         var configuration = new CreateDocumentOptions
         {
-            // detects the document when adding the page.
-            // saves detected document is considered as an individual page(IPage) of the IScannedDocument object.
+            // Detect the document on each image when adding it.
+            // Each image is added as an individual page (IPage) of the IScannedDocument object.
             DocumentDetection = true
         };
         
-        // Create a new document with the specified maximum image size.
-        // Setting the limit to 0, effectively disables the size limit.
+        // Create a new document from the images.
         var scannedDocument = await ScanbotSDKMain.Document.CreateDocumentFromImagesAsync(images, configuration);
     }
 
@@ -27,9 +26,9 @@ public static class DocumentOperationSnippets
         var loadedDocument = ScanbotSDKMain.Document.LoadDocument(documentUuid);
     }
 
-    static void StoredDocumentUuiDs()
+    static void StoredDocumentUuids()
     {
-        var documentUuids = ScanbotSDKMain.Document.StoredDocumentUuids;
+        var documentUuids = ScanbotSDKMain.Document.StoredDocumentUuids();
     }
 
     static void ReorderDocumentPages(string documentUuid)

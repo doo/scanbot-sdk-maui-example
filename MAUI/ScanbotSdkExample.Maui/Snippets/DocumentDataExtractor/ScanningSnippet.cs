@@ -15,8 +15,8 @@ public class ScanningSnippet
         // If no document is found within this time, the warning alert will be shown.
         configuration.NoDocumentFoundTimeout = 1000;
         
-        // Configure the timeout for the scan process.
-        // If the scan process takes longer than this value, the warning alert will be shown.
+        // Configure the timeout (in milliseconds) for the accumulation state.
+        // If accumulation takes longer than this value, the warning alert will be shown.
         configuration.AccumulationTimeout = 500;
 
         // Configure the success overlay.
@@ -51,7 +51,7 @@ public class ScanningSnippet
         };
 
         // Configure the action bar.
-        configuration.ActionBar.FlashButton.Visible = true;
+        configuration.ActionBar.TorchButton.Visible = true;
         configuration.ActionBar.ZoomButton.Visible = true;
         configuration.ActionBar.FlipCameraButton.Visible = false;
 
