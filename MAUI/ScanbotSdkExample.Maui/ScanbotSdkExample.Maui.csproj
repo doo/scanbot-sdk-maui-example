@@ -122,10 +122,6 @@
         <PackageReference Include="CommunityToolkit.Maui" Version="17.0.0" />
         <PackageReference Include="Microsoft.Maui.Controls" Version="11.0.10" />
     </ItemGroup>
-
-    <!-- No published ScanbotSDK.MAUI package targets net11 yet, so reference the local SDK source
-         (expects the scanbot-sdk-maui repo checked out next to this one).
-         Switch back to the PackageReference once a net11-enabled package is released. -->
     <ItemGroup>
         <PackageReference Include="ScanbotSDK.MAUI" Version="11.0.0-alpha.1" />
     </ItemGroup>
