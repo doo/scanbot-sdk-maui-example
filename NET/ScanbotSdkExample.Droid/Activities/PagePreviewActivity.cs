@@ -24,7 +24,7 @@ namespace ScanbotSdkExample.Droid.Activities;
 public partial class PagePreviewActivity : AppCompatActivity, IFiltersListener
 {
     private const int CameraActivity = 8888;
-    private const int DocumentCleanUpdRequestCode = 001;
+    private const int DocumentCleanUpdRequestCode = 1001;
     private const string FiltersMenuTag = "FILTERS_MENU_TAG";
     private const string SaveMenuTag = "SAVE_MENU_TAG";
 

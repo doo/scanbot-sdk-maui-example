@@ -14,7 +14,7 @@ namespace ScanbotSdkExample.Droid.Snippets.DocumentEnhancer;
 public class DocumentCleanUp : AppCompatActivity
 {
     private IO.Scanbot.Sdk.ScanbotSDK _scanbotSdk;
-    private const int DocumentCleanUpdRequestCode = 001;
+    private const int DocumentCleanUpdRequestCode = 1001;
     private Document _scannedDocument;
 
     protected override void OnCreate(Bundle savedInstanceState)
