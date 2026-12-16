@@ -49,8 +49,8 @@ public class IntroductionSnippet : AppCompatActivity
         // Or you can also use our default image.
         introScreen.Image = new DocumentDataIntroDefaultImage();
 
-        // Configure the color of the handler on top.
-        introScreen.HandlerColor = new ScanbotColor("#EFEFEF");
+        // Configure the color of the handle on top.
+        introScreen.HandleColor = new ScanbotColor("#EFEFEF");
 
         // Configure the color of the divider.
         introScreen.DividerColor = new ScanbotColor("#EFEFEF");

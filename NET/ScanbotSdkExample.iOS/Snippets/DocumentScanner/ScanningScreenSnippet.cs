@@ -9,22 +9,22 @@ public class ScanningScreenSnippet : UIViewController
     {
         if (ScanbotSDKGlobal.IsLicenseValid)
         {
-            LaunchDocumentScanner();;
+            LaunchDocumentScanner();
         }
     }
 
     private void LaunchDocumentScanner()
     {
         // Create the default configuration object.
-        var configuration = new SBSDKUI2DocumentScanningFlow();;
+        var configuration = new SBSDKUI2DocumentScanningFlow();
 		
         // MARK: Set the limit for the number of pages you want to scan.
         configuration.OutputSettings.PagesScanLimit = 30;
         
-        // Pass the DOCUMENT_UUID here to resume an old session, or pass null; to start a new session or to resume a draft session.
+        // Pass the DOCUMENT_UUID here to resume an old session, or pass null to start a new session or to resume a draft session.
         configuration.DocumentUuid = null;
         
-        // Controls whether to resume an existing draft session or start a new one when DOCUMENT_UUID is null;.
+        // Controls whether to resume an existing draft session or start a new one when DOCUMENT_UUID is null.
         configuration.CleanScanningSession = true;
         
         // Retrieve the camera screen configuration.

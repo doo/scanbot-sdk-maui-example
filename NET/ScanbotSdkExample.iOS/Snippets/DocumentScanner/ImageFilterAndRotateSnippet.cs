@@ -33,7 +33,7 @@ public class ImageFilterAndRotateSnippet: UIViewController, IUIImagePickerContro
             // Convert UIImage to SBSDKImageRef.
             var imageRef = SBSDKImageRef.FromUIImageWithImage(image, new SBSDKRawImageLoadOptions());
 
-            // Create an instance of `SBSDKImageProcessor` passing the input image to the initializer.
+            // Create an instance of `SBSDKImageProcessor`.
             var processor = new SBSDKImageProcessor();
 
             // Perform operations like rotating, resizing and applying filters to the image.

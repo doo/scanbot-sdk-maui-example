@@ -12,7 +12,7 @@ public static class CreateImagesFromPdfSnippet
         // Output directory, where you want to extract the images. 
         var outputDir = "Some output folder";
 
-        // Extract the pages from the PDF and return an array of images
-        var imageRefs = pageExtractor.ExtractFromPDF(pdfUrl, compression, new NSUrl(outputDir), null);
+        // Extract the pages from the PDF as image files into the output directory and return an array of their file URLs.
+        var imageUrls = pageExtractor.ExtractFromPDF(pdfUrl, compression, new NSUrl(outputDir), null);
     }
 }

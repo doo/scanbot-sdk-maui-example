@@ -55,8 +55,8 @@ public class ClassicDocumentScannerViewController : UIViewController
         // Default is 80.0. Warning: Lower values result in low resolution document images.
         defaultConfigurations.Parameters.AcceptedSizeScore = 80;
 
-        // Sensitivity factor for automatic capturing. Must be in the range [0.0...1.0]. Invalid values are threated as 1.0. 
-        // Defaults to 0.66 (1 sec).s A value of 1.0 triggers automatic capturing immediately, a value of 0.0 delays the automatic by 3 seconds.
+        // Sensitivity factor for automatic capturing. Must be in the range [0.0...1.0]. Invalid values are treated as 1.0. 
+        // Defaults to 0.66. A value of 1.0 triggers automatic capturing immediately, a value of 0.0 delays it by 3 seconds.
         _documentScannerViewController.ViewModel.Configuration.AutoSnappingSensitivity = 0.7f;
 
         // Set the updated configurations

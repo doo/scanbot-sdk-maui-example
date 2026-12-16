@@ -32,7 +32,7 @@ public class PageStraightening
         }
         catch (Exception e)
         {
-            // handle the error thrown from the GetOrThrow(...) function, referenced by the PresentOn(...) error object.
+            // handle the error thrown from the GetOrThrow(...) function.
             Console.WriteLine(e);
         }
     }

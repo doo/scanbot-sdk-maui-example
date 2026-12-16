@@ -6,10 +6,11 @@ namespace ScanbotSdkExample.iOS
     [Register("AppDelegate")]
     public class AppDelegate : UIApplicationDelegate
     {
-        public UINavigationController Controller { get; private set; }
+        /// <summary>
+        /// The root navigation controller. Created by <see cref="SceneDelegate"/> when the window scene connects.
+        /// </summary>
+        public UINavigationController Controller { get; internal set; }
 
-        public override UIWindow Window { get; set; }
-        
         /// <summary>
         /// Set the flag to true for enabling encryption.
         /// </summary>
@@ -36,28 +37,31 @@ namespace ScanbotSdkExample.iOS
         {
             InitializeScanbotSdk(application);
 
-            UIViewController initial = new MainViewController();
-            Controller = new UINavigationController(initial);
+            // The window and root view controller are created in SceneDelegate (UIKit scene lifecycle).
+            return true;
+        }
+
+        /// <summary>
+        /// Creates the root navigation controller of the app.
+        /// </summary>
+        internal static UINavigationController CreateRootController()
+        {
+            var controller = new UINavigationController(new MainViewController());
 
             // Navigation bar background color
-            Controller.NavigationBar.BarTintColor = Models.Colors.ScanbotRed;
+            controller.NavigationBar.BarTintColor = Models.Colors.ScanbotRed;
             // Back button color
-            Controller.NavigationBar.TintColor = UIColor.White;
-            Controller.NavigationBar.Translucent = false;
+            controller.NavigationBar.TintColor = UIColor.White;
+            controller.NavigationBar.Translucent = false;
 
             // Title color
-            Controller.NavigationBar.TitleTextAttributes = new UIStringAttributes
+            controller.NavigationBar.TitleTextAttributes = new UIStringAttributes
             {
                 ForegroundColor = UIColor.White,
                 Font = UIFont.FromName("HelveticaNeue", 16)
             };
 
-            Window = new UIWindow(UIScreen.MainScreen.Bounds);
-
-            Window.RootViewController = Controller;
-            Window.MakeKeyAndVisible();
-
-            return true;
+            return controller;
         }
         
         private void InitializeScanbotSdk(UIApplication application)

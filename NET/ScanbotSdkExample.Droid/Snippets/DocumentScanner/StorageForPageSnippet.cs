@@ -11,7 +11,7 @@ public class StorageForPageSnippet
     {
         // Create a new document with the specified maximum image size.
         // Setting the limit to 0, effectively disables the size limit.
-        var scannedDocument = sdk.DocumentApi.CreateDocument(documentImageSizeLimit: 2048).GetOrThrow<Document>();;
+        var scannedDocument = sdk.DocumentApi.CreateDocument(documentImageSizeLimit: 2048).GetOrThrow<Document>();
 
         // add images to the document.
         foreach (var image in images)
@@ -22,9 +22,8 @@ public class StorageForPageSnippet
 
     Document CreateFromUri(ScanbotSdk sdk, Android.Net.Uri uri)
     {
-        // Create the scanned document using convenience initializer `init?(document:documentImageSizeLimit:)`
-        // `Document` doesn't support `documentImageSizeLimit`, but you can add it to unify size of the documents.
-        var scannedDocument = sdk.DocumentApi.CreateDocument(documentImageSizeLimit: 2048).GetOrThrow<Document>();;
+        // Create a new document with the specified maximum image size and add the image from the given URI as a page.
+        var scannedDocument = sdk.DocumentApi.CreateDocument(documentImageSizeLimit: 2048).GetOrThrow<Document>();
         scannedDocument.AddPage(uri);
         // Return newly created scanned document
         return scannedDocument;
@@ -57,7 +56,7 @@ public class StorageForPageSnippet
 
     void RemoveAllPagesFromScannedDocument(Document scannedDocument)
     {
-        // Call the `removeAllPages()` to remove all pages from the document, but keep the document itself.
+        // Call `RemoveAllPages()` to remove all pages from the document, but keep the document itself.
         scannedDocument.RemoveAllPages();
     }
 

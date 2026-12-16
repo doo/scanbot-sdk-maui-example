@@ -56,7 +56,7 @@ public class ScanningScreenSnippet : AppCompatActivity
         configuration.Screens.Camera.UserGuidance.Background.FillColor = new ScanbotColor("#4A000000");
         configuration.Screens.Camera.UserGuidance.Title.Text = "Please hold your device over a document";
 
-        // Configure the the scanning assistance overlay.
+        // Configure the scanning assistance overlay.
         configuration.Screens.Camera.ScanAssistanceOverlay.Visible = true;
         configuration.Screens.Camera.ScanAssistanceOverlay.BackgroundColor = new ScanbotColor("#4A000000");
         configuration.Screens.Camera.ScanAssistanceOverlay.ForegroundColor = new ScanbotColor("#FFFFFF");

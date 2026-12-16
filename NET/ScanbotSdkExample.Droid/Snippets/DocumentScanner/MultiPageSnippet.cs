@@ -28,10 +28,10 @@ public class MultiPageSnippet : AppCompatActivity
         // Create the default configuration object.
         var configuration = new DocumentScanningFlow();
 		
-        // Set the page limit.
+        // Set the page limit. 0 means no limit.
         configuration.OutputSettings.PagesScanLimit = 0;
 
-        // Enable the acknowledgment screen.
+        // Disable the acknowledgment screen.
         configuration.Screens.Camera.Acknowledgement.AcknowledgementMode = AcknowledgementMode.None;
 
         // Start the Document Scanner activity.

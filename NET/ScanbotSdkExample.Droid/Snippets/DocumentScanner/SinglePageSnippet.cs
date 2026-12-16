@@ -31,7 +31,7 @@ public class SinglePageSnippet : AppCompatActivity
         // Set the page limit.
         configuration.OutputSettings.PagesScanLimit = 1;
 
-        // Disable the tutorial screen.
+        // Do not show the introduction screen automatically when the scanner starts.
         configuration.Screens.Camera.Introduction.ShowAutomatically = false;
 
         // Enable the acknowledgment screen.

@@ -49,8 +49,8 @@ public class IntroductionSnippet : AppCompatActivity
         // Or you can also use our default image.
         introScreen.Image = new CheckIntroDefaultImage();
 
-        // Configure the color of the handler on top.
-        introScreen.HandlerColor = new ScanbotColor("#EFEFEF");
+        // Configure the color of the handle on top.
+        introScreen.HandleColor = new ScanbotColor("#EFEFEF");
 
         // Configure the color of the divider.
         introScreen.DividerColor = new ScanbotColor("#EFEFEF");
@@ -58,7 +58,7 @@ public class IntroductionSnippet : AppCompatActivity
         // Configure the text.
         introScreen.Explanation.Color = new ScanbotColor("#000000");
         introScreen.Explanation.Text =
-            "To quickly and securely input your check details, please hold your device over the check, so that the camera aligns with the document.\n\nThe scanner will guide you to the optimal scanning position. Once the scan is complete, your card details will automatically be extracted and processed.\n\nPress 'Start Scanning' to begin.";
+            "To quickly and securely input your check details, please hold your device over the check, so that the camera aligns with the document.\n\nThe scanner will guide you to the optimal scanning position. Once the scan is complete, your check details will automatically be extracted and processed.\n\nPress 'Start Scanning' to begin.";
 
         // Configure the done button.
         introScreen.DoneButton.Text = "Start Scanning";

@@ -38,7 +38,7 @@ public class SinglePageWithFinderSnippet : UIViewController
         // Set the page limit.
         configuration.OutputSettings.PagesScanLimit = 1;
         
-        // Enable the tutorial screen.
+        // Show the introduction screen automatically when the scanner starts.
         configuration.Screens.Camera.Introduction.ShowAutomatically = true;
         
         // Disable the acknowledgment screen.

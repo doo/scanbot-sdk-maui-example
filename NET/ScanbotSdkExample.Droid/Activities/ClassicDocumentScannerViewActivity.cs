@@ -192,7 +192,7 @@ namespace ScanbotSdkExample.Droid.Activities
 
         public void OnCameraOpen()
         {
-            // Uncomment to disable shutter sound (supported since Android 4.2+):
+            // Disable the shutter sound.
             // Please note that some devices may not allow disabling the camera shutter sound. 
             // If the shutter sound state cannot be set to the desired value, this method will be ignored.
             _documentScannerView.CameraConfiguration.SetShutterSound(false);

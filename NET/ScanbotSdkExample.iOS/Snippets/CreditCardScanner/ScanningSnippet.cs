@@ -55,7 +55,7 @@ class ScanningSnippet : UIViewController
         configuration.ViewFinder.Style = new SBSDKUI2FinderCorneredStyle(new SBSDKUI2Color("#7A000000"), 3.0f, 2.0f);
 
         // Configure the action bar.
-        configuration.ActionBar.FlashButton.Visible = true;
+        configuration.ActionBar.TorchButton.Visible = true;
         configuration.ActionBar.ZoomButton.Visible = true;
         configuration.ActionBar.FlipCameraButton.Visible = false;
 

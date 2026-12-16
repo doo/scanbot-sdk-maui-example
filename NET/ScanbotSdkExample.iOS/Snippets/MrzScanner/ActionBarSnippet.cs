@@ -20,16 +20,16 @@ class ActionBarSnippet : UIViewController
         // Retrieve the instance of the action bar from the configuration object.
         var actionBar = configuration.ActionBar;
 
-        // Show the flash button.
-        actionBar.FlashButton.Visible = true;
+        // Show the torch button.
+        actionBar.TorchButton.Visible = true;
 
-        // Configure the inactive state of the flash button.
-        actionBar.FlashButton.BackgroundColor = new SBSDKUI2Color("#7A000000");
-        actionBar.FlashButton.ForegroundColor = new SBSDKUI2Color("#FFFFFF");
+        // Configure the inactive state of the torch button.
+        actionBar.TorchButton.BackgroundColor = new SBSDKUI2Color("#7A000000");
+        actionBar.TorchButton.ForegroundColor = new SBSDKUI2Color("#FFFFFF");
 
-        // Configure the active state of the flash button.
-        actionBar.FlashButton.ActiveBackgroundColor = new SBSDKUI2Color("#FFCE5C");
-        actionBar.FlashButton.ActiveForegroundColor = new SBSDKUI2Color("#000000");
+        // Configure the active state of the torch button.
+        actionBar.TorchButton.ActiveBackgroundColor = new SBSDKUI2Color("#FFCE5C");
+        actionBar.TorchButton.ActiveForegroundColor = new SBSDKUI2Color("#000000");
 
         // Show the zoom button.
         actionBar.ZoomButton.Visible = true;
@@ -56,7 +56,7 @@ class ActionBarSnippet : UIViewController
 
             // Handle the result.
 
-            // Cast the resulted generic document to the MRZ model using the `wrap` method.
+            // Cast the resulted generic document to the MRZ model.
             var model = new SBSDKDocumentsModelMRZ(result.MrzDocument);
             if (model.BirthDate?.Value != null)
             {

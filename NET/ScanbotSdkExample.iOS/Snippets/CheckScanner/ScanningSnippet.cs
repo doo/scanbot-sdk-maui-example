@@ -21,8 +21,8 @@ class ScanningSnippet : UIViewController
         // If no check is found within this time, the warning alert will be shown.
         configuration.NoCheckFoundTimeout = 1000;
         
-        // Configure the timeout for the scan process.
-        // If the scan process takes longer than this value, the warning alert will be shown.
+        // Configure the timeout (in milliseconds) for the accumulation state (default: 3000).
+        // If the accumulation state is active longer than this value, the warning alert will be shown.
         configuration.AccumulationTimeout = 500;
 
         // Configure the success overlay.
@@ -52,7 +52,7 @@ class ScanningSnippet : UIViewController
         configuration.ViewFinder.Style = new SBSDKUI2FinderCorneredStyle(new SBSDKUI2Color("#7A000000"), 3.0f, 2.0f);
 
         // Configure the action bar.
-        configuration.ActionBar.FlashButton.Visible = true;
+        configuration.ActionBar.TorchButton.Visible = true;
         configuration.ActionBar.ZoomButton.Visible = true;
         configuration.ActionBar.FlipCameraButton.Visible = false;
 

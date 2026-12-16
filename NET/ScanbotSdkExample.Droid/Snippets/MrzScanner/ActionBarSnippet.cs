@@ -34,12 +34,12 @@ public class ActionBarSnippet : AppCompatActivity
         // Retrieve and configure the Action Bar
         var actionBar = configuration.ActionBar;
 
-        // Flash button
-        actionBar.FlashButton.Visible = true;
-        actionBar.FlashButton.BackgroundColor = new ScanbotColor("#7A000000");
-        actionBar.FlashButton.ForegroundColor = new ScanbotColor("#FFFFFF");
-        actionBar.FlashButton.ActiveBackgroundColor = new ScanbotColor("#FFCE5C");
-        actionBar.FlashButton.ActiveForegroundColor = new ScanbotColor("#000000");
+        // Torch button
+        actionBar.TorchButton.Visible = true;
+        actionBar.TorchButton.BackgroundColor = new ScanbotColor("#7A000000");
+        actionBar.TorchButton.ForegroundColor = new ScanbotColor("#FFFFFF");
+        actionBar.TorchButton.ActiveBackgroundColor = new ScanbotColor("#FFCE5C");
+        actionBar.TorchButton.ActiveForegroundColor = new ScanbotColor("#000000");
 
         // Zoom button
         actionBar.ZoomButton.Visible = true;

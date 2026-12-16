@@ -39,7 +39,7 @@ public class DocumentCleanupSnippet : AppCompatActivity
 
         // e.g. configure various colors.
         configuration.Appearance.TopBarBackgroundColor = new ScanbotColor("#C8193C");
-        cleanupScreenConfiguration.TopBarConfirmButton.Foreground.Color = new ScanbotColor("#FFFFFF");;
+        cleanupScreenConfiguration.TopBarConfirmButton.Foreground.Color = new ScanbotColor("#FFFFFF");
 
         // e.g. customize a UI element's text
         configuration.Localization.DocumentCleanupTopBarCancelButtonTitle = "Cancel";
