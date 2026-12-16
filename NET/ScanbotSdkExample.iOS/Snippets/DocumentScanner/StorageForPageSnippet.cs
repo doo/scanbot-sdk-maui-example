@@ -35,7 +35,7 @@ public class StorageForPageSnippet
     {
         try
         {
-            // Create the scanned document using convenience initializer `init?(document:documentImageSizeLimit:)`
+            // Create the scanned document using convenience initializer `init?(document:documentImageSizeLimit:straighteningParameters:)`
             // `SBSDKDocument` doesn't support `documentImageSizeLimit`, but you can add it to unify size of the documents.
             var scannedDocument = new SBSDKScannedDocument(document: document, documentImageSizeLimit: new IntPtr(2048), straighteningParameters: new SBSDKDocumentStraighteningParameters(), error: out var error).GetOrThrow(error);
             return scannedDocument;
@@ -48,7 +48,7 @@ public class StorageForPageSnippet
         }
     }
 
-    void AccessImageUrLs(SBSDKScannedDocument scannedDocument)
+    void AccessImageUrls(SBSDKScannedDocument scannedDocument)
     {
         // get an array of original image URLs from scanned document.
         var originalImageUris = scannedDocument.Pages.Select(page => page.OriginalImageURI);
@@ -84,7 +84,7 @@ public class StorageForPageSnippet
     {
         try
         {
-            // Call the `RemoveAllPagesAndReturnError(onError:)` to remove all pages from the document, but keep the document itself.
+            // Call `RemoveAllPagesAndReturnError(...)` to remove all pages from the document, but keep the document itself.
             scannedDocument.RemoveAllPagesAndReturnError(error: out var error).GetOrThrow(error);
         }
         catch (Exception ex)
@@ -132,7 +132,7 @@ public class StorageForPageSnippet
     {
         try
         {
-            // Try to delate scanned document comparely, including all images and generated files from disk.
+            // Try to delete the scanned document completely, including all images and generated files from disk.
             scannedDocument.DeleteAndReturnError(out var error).GetOrThrow(error);
         }
         catch (Exception ex)

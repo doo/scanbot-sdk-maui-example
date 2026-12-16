@@ -19,9 +19,7 @@ public class PageFilterSnippet : UIViewController
         {
             NSError error;
             // Retrieve the scanned document
-            var document = new SBSDKScannedDocument(documentImageSizeLimit: 0, out error).GetOrThrow(error);
-
-            SBSDKScannedDocument.LoadDocumentWithDocumentUuid(documentUuid: "SOME_SAVED_UUID", out error).GetOrThrow(error);
+            var document = SBSDKScannedDocument.LoadDocumentWithDocumentUuid(documentUuid: "SOME_SAVED_UUID", out error).GetOrThrow(error);
 
             // Retrieve the selected document page.
             SBSDKScannedPage page = document.PageAt(0, out error).GetOrThrow(error);

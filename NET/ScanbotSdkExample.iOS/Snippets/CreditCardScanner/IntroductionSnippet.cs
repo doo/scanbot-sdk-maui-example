@@ -38,8 +38,8 @@ class IntroductionSnippet : UIViewController
         // Or you can also use our default two sides image.
         configuration.IntroScreen.Image = SBSDKUI2CreditCardScannerIntroImage.CreditCardIntroTwoSidesImage;
 
-        // Configure the color of the handler on top.
-        configuration.IntroScreen.HandlerColor = new SBSDKUI2Color("#EFEFEF");
+        // Configure the color of the handle on top.
+        configuration.IntroScreen.HandleColor = new SBSDKUI2Color("#EFEFEF");
 
         // Configure the color of the divider.
         configuration.IntroScreen.DividerColor = new SBSDKUI2Color("#EFEFEF");

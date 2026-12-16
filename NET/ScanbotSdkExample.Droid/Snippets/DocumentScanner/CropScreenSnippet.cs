@@ -44,10 +44,9 @@ public class CropScreenSnippet : AppCompatActivity
         // Set the background color of the bottom bar.
         configuration.Appearance.ToolbarBackgroundColor = new ScanbotColor("#C8193C");
 		
-        // e.g. configure .
+        // e.g. configure the top bar background color.
         configuration.Appearance.TopBarBackgroundColor = new ScanbotColor( Color.Red);
 		
-        // Retrieve the camera screen configuration.
         // e.g. customize a UI element's text
         configuration.Localization.CroppingTopBarCancelButtonTitle = "Cancel";
 

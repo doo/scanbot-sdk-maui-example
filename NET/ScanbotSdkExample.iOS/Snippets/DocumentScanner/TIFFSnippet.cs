@@ -10,19 +10,19 @@ public class TiffSnippet
         NSError error;
         try
         {
-            // Specify the file URL where the TIFF will be saved to. Nil makes no sense here.
+            // Specify the file URL where the TIFF will be saved to.
             var outputTiffUrl = new NSUrl("outputTiffUrl");
 
-            // The `SBSDKTIFFImageWriter` has parameters where you can define various options,
+            // The `SBSDKTIFFGenerator` has parameters where you can define various options,
             // e.g. compression algorithm or whether the document should be binarized.
             // For this example we're going to use the default parameters.
             var parameters = new SBSDKTIFFGeneratorParameters();
 
-            // Create the tiff image writer using created parameters.
+            // Create the TIFF generator using the created parameters.
             var writer = new SBSDKTIFFGenerator(parameters: parameters, useEncryptionIfAvailable: AppDelegate.IsEncryptionEnabled, error: out error).GetOrThrow(error);
 
             // Synchronously converts the scanned document to a multipage-TIFF file and writes it to the specified URL.
-            //If output URL is `nil`the default TIFF location of the scanned document will be used.
+            // If output URL is `null`, the default TIFF location of the scanned document will be used.
             writer.GenerateFromScannedDocumentToFile(scannedDocument: scannedDocument, fileURL: outputTiffUrl, error: out error).GetOrThrow(error);
         }
         catch (Exception e)
@@ -44,12 +44,12 @@ public class TiffSnippet
             // Specify the file URL where the TIFF will be saved to. Nil makes no sense here.
             var outputTiffUrl = new NSUrl("outputTiffUrl");
 
-            // The `SBSDKTIFFImageWriter` has parameters where you can define various options,
+            // The `SBSDKTIFFGenerator` has parameters where you can define various options,
             // e.g. compression algorithm or whether the document should be binarized.
             // For this example we're going to use the default parameters.
             var parameters = new SBSDKTIFFGeneratorParameters();
 
-            // Create the tiff image writer using created parameters and the encrypter.
+            // Create the TIFF generator using the created parameters.
             var tiffImageWriter = new SBSDKTIFFGenerator(parameters: parameters, useEncryptionIfAvailable: AppDelegate.IsEncryptionEnabled, error: out error).GetOrThrow(error);
 
             // Asynchronously writes a TIFF file with scanned images into the defined URL.

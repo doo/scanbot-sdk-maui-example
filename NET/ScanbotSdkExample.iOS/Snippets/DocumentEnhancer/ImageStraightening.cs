@@ -29,7 +29,6 @@ public class ImageStraightening
                   // Straighten the image using the document straightener.
                   var result = straightener.RunWithImage(image: imageRef,
                         parameters: straighteningParameters,
-                        priorCornersNormalized: [],
                         error: out var error).GetOrThrow(error);
 
                   // Handle the document straightening result
@@ -37,7 +36,7 @@ public class ImageStraightening
             }
             catch (Exception e)
             {
-                  // handle the error thrown from the GetOrThrow(...) function, referenced by the PresentOn(...) error object.
+                  // handle the error thrown from the GetOrThrow(...) function.
                   Console.WriteLine(e);
             }
       }

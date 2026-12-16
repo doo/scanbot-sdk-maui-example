@@ -37,19 +37,19 @@ public class AcknowledgementScreenSnippet : AppCompatActivity
         // - None: The acknowledgment screen will be disabled, in effect never shown.
         configuration.Screens.Camera.Acknowledgement.AcknowledgementMode = AcknowledgementMode.Always;
 
-        // Set the minimum threshold of unacceptable and uncertain qualities.
+        // Set the confidence threshold in the range [0, 1] (default: 0.5) below which pages predicted as UNACCEPTABLE are reported as UNCERTAIN instead.
         configuration.Screens.Camera.DocumentQualityAnalyzerConfiguration.QualityUnacceptableUncertainThreshold = 0.75;
 
         // Set the background color for the acknowledgment screen.
         configuration.Screens.Camera.Acknowledgement.BackgroundColor = new ScanbotColor("#EFEFEF");
 
         // You can also configure the buttons in the bottom bar of the acknowledgment screen.
-        // e.g. to force the user to retake, if the captured document is not acceptable.
-        configuration.Screens.Camera.Acknowledgement.Toolbar.AcceptWhenAcceptableButton.Visible = false;
+        // e.g. to force the user to retake, if the captured document is not acceptable (the button is hidden by default).
+        configuration.Screens.Camera.Acknowledgement.Toolbar.ProceedAnywayButton.UnacceptableQuality.Visible = false;
 
         // Hide the titles of the buttons.
         configuration.Screens.Camera.Acknowledgement.Toolbar.AcceptWhenAcceptableButton.Title.Visible = false;
-        configuration.Screens.Camera.Acknowledgement.Toolbar.ProceedAnywayButton.UnacceptableQuality.Title.Visible = false;
+        configuration.Screens.Camera.Acknowledgement.Toolbar.ProceedAnywayButton.UncertainQuality.Title.Visible = false;
         configuration.Screens.Camera.Acknowledgement.Toolbar.RetakeButton.Title.Visible = false;
 
         // Configure the acknowledgment screen's hint message which is shown if the least acceptable quality is not met.

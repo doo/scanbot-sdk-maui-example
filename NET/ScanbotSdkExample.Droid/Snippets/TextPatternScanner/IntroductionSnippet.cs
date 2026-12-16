@@ -44,7 +44,7 @@ public class IntroductionSnippet : AppCompatActivity
         // intro.Image = new TextPatternIntroMeterDevice(); // Only one should be set
         
         // Colors
-        intro.HandlerColor = new ScanbotColor("#EFEFEF");
+        intro.HandleColor = new ScanbotColor("#EFEFEF");
         intro.DividerColor = new ScanbotColor("#EFEFEF");
         
         // Explanation text

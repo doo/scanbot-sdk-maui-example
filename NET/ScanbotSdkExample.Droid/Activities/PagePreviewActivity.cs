@@ -24,7 +24,7 @@ namespace ScanbotSdkExample.Droid.Activities;
 public partial class PagePreviewActivity : AppCompatActivity, IFiltersListener
 {
     private const int CameraActivity = 8888;
-    private const int DocumentCleanUpdRequestCode = 001;
+    private const int DocumentCleanUpdRequestCode = 1001;
     private const string FiltersMenuTag = "FILTERS_MENU_TAG";
     private const string SaveMenuTag = "SAVE_MENU_TAG";
 
@@ -152,14 +152,11 @@ public partial class PagePreviewActivity : AppCompatActivity, IFiltersListener
         // Create the default configuration object. You may access the IScannedDocument to get the unique identifiers
         var configuration = DocumentCleanupActivityConfiguration.Init(_document.Uuid, _document.Pages.First().Uuid);
 
-        // If true, the cleanup tool will not allow erasing text. But it takes some time to process OCR on the image initially,
+        // If true, detected text is preserved and cannot be erased. Enabling it runs text detection first, which can take some time.
         configuration.Cleanup.EngineConfiguration.KeepText = false;
 
-        // The maximum number of undo/redo operations that can be performed. Make it less to save up memory
+        // The maximum number of undo/redo operations that can be performed. Make it less to save memory. If 0, undo/redo is unavailable.
         configuration.Cleanup.EngineConfiguration.MaxUndoRedoStackSize = 4;
-
-        // Downscales stroke area to this value in pixels (width x height) to speed up the cleanup process. The smaller the value the faster but quality will be lower too.
-        configuration.Cleanup.EngineConfiguration.MaxCleanupResolution = 1_200_000;
 
         // Customize the top bar.
         configuration.Cleanup.TopBarBackButton.Text = "Cancel";
@@ -179,7 +176,7 @@ public partial class PagePreviewActivity : AppCompatActivity, IFiltersListener
         configuration.Cleanup.Toolbar.StrokeSizeSlider.MaxStrokeSize = 50;
         configuration.Cleanup.Toolbar.StrokeSizeSlider.Title.Text = "Brush size";
 
-        // Optional: show an introduction screen the first time the user opens cleanup.
+        // Show the introduction screen automatically when the cleanup screen opens (default: true).
         configuration.Cleanup.Introduction.ShowAutomatically = true;
 
         // Customize the alert dialogs shown for Reset and for cancelling with unsaved changes.

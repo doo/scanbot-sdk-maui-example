@@ -51,7 +51,7 @@ public class SinglePageWithFinderSnippet : AppCompatActivity
         // Set the overlay color.
         configuration.Screens.Camera.ViewFinder.OverlayColor = new ScanbotColor("#26000000");
 
-        // Enable the tutorial screen.
+        // Show the introduction screen automatically when the scanner starts.
         configuration.Screens.Camera.Introduction.ShowAutomatically = true;
 
         // Disable the acknowledgment screen.

@@ -27,7 +27,7 @@ public class DocumentCleanupSnippet : UIViewController
 
         // e.g. configure various colors.
         configuration.Appearance.TopBarBackgroundColor = new SBSDKUI2Color("#C8193C");
-        cleanupScreenConfiguration.TopBarConfirmButton.Foreground.Color = new SBSDKUI2Color("#FFFFFF");;
+        cleanupScreenConfiguration.TopBarConfirmButton.Foreground.Color = new SBSDKUI2Color("#FFFFFF");
 
         // e.g. customize a UI element's text
         configuration.Localization.DocumentCleanupTopBarCancelButtonTitle = "Cancel";

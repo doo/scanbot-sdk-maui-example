@@ -31,8 +31,7 @@ public class ImageStraightening
 
             // Straighten the image using the document straightener.
             var result = straightener.Run(image: imageRef,
-                parameters: straighteningParameters,
-                priorCornersNormalized: []).GetOrThrow<DocumentStraighteningResult>();
+                parameters: straighteningParameters).GetOrThrow<DocumentStraighteningResult>();
 
             // Handle the document straightening result
             var straightenedImage = result.StraightenedImage;

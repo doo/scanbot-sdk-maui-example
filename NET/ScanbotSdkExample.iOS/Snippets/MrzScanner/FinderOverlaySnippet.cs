@@ -63,7 +63,7 @@ class FinderOverlaySnippet : UIViewController
 
             // Handle the result.
 
-            // Cast the resulted generic document to the MRZ model using the `wrap` method.
+            // Cast the resulted generic document to the MRZ model.
             var model = new SBSDKDocumentsModelMRZ(result.MrzDocument);
             if (model.BirthDate?.Value != null)
             {

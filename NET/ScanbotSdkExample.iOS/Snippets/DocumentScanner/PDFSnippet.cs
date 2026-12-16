@@ -9,7 +9,7 @@ public class PdfSnippet
     {
         NSError error;
 
-        // Specify the file URL where the TIFF will be saved to. Nil makes no sense here.
+        // Specify the file URL where the PDF will be saved to.
         var outputPdfUrl = new NSUrl("outputPdfUrl");
 
         // Create the OCR configuration for a searchable PDF (HOCR).
@@ -23,7 +23,7 @@ public class PdfSnippet
             // Create the PDF renderer and pass the PDF options to it.
             var renderer = new SBSDKPDFGenerator(options, ocrConfiguration: ocrConfiguration, useEncryptionIfAvailable: AppDelegate.IsEncryptionEnabled, error: out error).GetOrThrow(error);
 
-            //If output URL is `null`the default PDF location of the scanned document will be used.
+            // If output URL is `null`, the default PDF location of the scanned document will be used.
             renderer.GenerateFromScannedDocument(scannedDocument: scannedDocument, output: outputPdfUrl, completion: (isCompleted, generationError) =>
             {
                 // Handle the error
@@ -74,7 +74,7 @@ public class PdfSnippet
             // Create the PDF renderer and pass the PDF options to it.
             var renderer = new SBSDKPDFGenerator(configuration: configuration, ocrConfiguration: null, useEncryptionIfAvailable: AppDelegate.IsEncryptionEnabled, error: out error).GetOrThrow(error);
 
-            // Synchronously renders the images from the image storage into a PDF file with the given page size, and saves the PDF to the specified URL.
+            // Asynchronously renders the images from the image storage into a PDF file and saves the PDF to the specified URL.
             renderer.GenerateFromImageStorage(imageStorage, null, outputPdfUrl, completion: (isComplete, generationError) =>
             {
                 // Handle the error

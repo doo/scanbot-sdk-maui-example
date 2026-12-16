@@ -30,7 +30,7 @@ public class UserGuidanceSnippet : AppCompatActivity
         // Create the default configuration object.
         var configuration = new DocumentDataExtractorScreenConfiguration();
         
-        // Configure user guidance's
+        // Configure the user guidance.
         
         // Top user guidance
         var topUserGuidance = configuration.TopUserGuidance;

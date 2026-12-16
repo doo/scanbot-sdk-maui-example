@@ -69,14 +69,14 @@ namespace ScanbotSdkExample.Droid
         private static Java.IO.File PageStoragePathForExample(Application app)
         {
             // !! Please note !!
-            // In this demo app we use the "ExternalStorageDirectory" which is a public(!) storage directory.
+            // In this demo app we use the app-specific external files directory (GetExternalFilesDir).
             // All image files as well as export files (PDF, TIFF, etc) created by this demo app will be stored
-            // in a sub-folder of this storage directory and will be accessible for every(!) app having external storage permissions!
-            // We use the "ExternalStorageDirectory" here only for demo purposes, to be able to share generated PDF and TIFF files.
+            // in a sub-folder of this directory. It is not encrypted and is removed when the app is uninstalled.
+            // We use it here only for demo purposes, to be able to share generated PDF and TIFF files.
             // (also see the example code for PDF and TIFF creation).
             // If you need a secure storage for all images and export files (which is strongly recommended) use a suitable internal(!) storage directory.
             //
-            // For more detais about the Android file system see:
+            // For more details about the Android file system see:
             // - https://developer.android.com/guide/topics/data/data-storage
             // - https://docs.microsoft.com/en-us/xamarin/android/platform/files/
             var external = app.GetExternalFilesDir(null).AbsolutePath;
