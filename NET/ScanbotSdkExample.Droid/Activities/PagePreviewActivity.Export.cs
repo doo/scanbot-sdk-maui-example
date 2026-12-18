@@ -95,7 +95,7 @@ public partial class PagePreviewActivity
             jpegQuality: 80,
             jpegOptimize: false,
             resamplingMethod: ResamplingMethod.None,
-            binarizationFilter: ParametricFilter.ScanbotBinarizationFilter());
+            binarizationFilter: null);
 
         var result = _scanbotSdk.CreatePdfGenerator(null).Generate(_document, new Java.IO.File(output.Path!), pdfConfig: pdfConfig);
         // Check if the file was generated.

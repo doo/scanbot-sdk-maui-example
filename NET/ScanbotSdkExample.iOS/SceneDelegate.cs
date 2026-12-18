@@ -10,7 +10,7 @@ namespace ScanbotSdkExample.iOS
         [Export("window")]
         public UIWindow Window { get; set; }
 
-        [Export("scene:willConnectToSession:connectionOptions:")]
+        [Export("scene:willConnectToSession:options:")]
         public void WillConnect(UIScene scene, UISceneSession session, UISceneConnectionOptions connectionOptions)
         {
             if (scene is not UIWindowScene windowScene)
